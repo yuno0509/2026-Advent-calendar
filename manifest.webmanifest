@@ -1,0 +1,26 @@
+{
+  "name": "51の灯り｜つきちゃんのおうち Advent Calendar 2026",
+  "short_name": "51の灯り",
+  "description": "つきちゃんのおうちの、51日ぶんの灯りを開くアドベントカレンダー。",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c1431",
+  "theme_color": "#111a3c",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

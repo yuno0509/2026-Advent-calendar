@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111a3c">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="51の灯り">
+<title>51の灯り｜つきちゃんのおうち Advent Calendar 2026</title>
+<style>
+:root{
+  --night:#0c1431;--indigo:#17224a;--ink:#25253a;--cream:#fff9eb;--ivory:#f7efd9;
+  --wood:#6f4e3f;--wood-dark:#3e2d31;--green:#375846;--green-soft:#8ba998;
+  --rasp:#a85068;--pink:#dba6ac;--gold:#d8b96e;--amber:#f2bd66;--violet:#a79ac6;
+  --silver:#b9cbe0;--shadow:0 18px 50px rgba(2,5,20,.35);--radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--night)}
+body{margin:0;color:var(--cream);font-family:"Yu Gothic","Hiragino Kaku Gothic ProN",system-ui,sans-serif;background:
+ radial-gradient(circle at 20% 4%,rgba(119,123,188,.18),transparent 26rem),
+ linear-gradient(180deg,#0a1029 0%,#151f45 30%,#243557 63%,#1f3c3a 100%);min-height:100vh;overflow-x:hidden}
+button{font:inherit}
+button:focus-visible{outline:3px solid #fff6c8;outline-offset:4px}
+.shell{max-width:820px;margin:0 auto;position:relative;min-height:100vh;overflow:hidden;box-shadow:0 0 90px rgba(0,0,0,.28)}
+.topbar{position:relative;padding:34px 18px 18px;text-align:center;z-index:3;background:linear-gradient(180deg,rgba(7,12,31,.7),transparent)}
+.eyebrow{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:.22em;font-size:.74rem;color:var(--silver);margin:0 0 8px}
+h1{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:clamp(2.15rem,9vw,4.4rem);font-weight:500;letter-spacing:.16em;margin:0;text-shadow:0 4px 30px rgba(255,220,138,.2)}
+.subtitle{margin:7px 0 19px;color:#d8dced;font-size:.84rem;letter-spacing:.07em}
+.status{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.status span{padding:7px 12px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(8,12,30,.32);font-size:.78rem;color:#edf0f8;backdrop-filter:blur(8px)}
+.toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:520px;margin:0 auto}
+.tool{min-height:46px;border:1px solid rgba(255,255,255,.17);color:var(--cream);background:rgba(23,31,67,.7);border-radius:14px;padding:9px 8px;box-shadow:0 6px 18px rgba(0,0,0,.16);cursor:pointer;transition:.2s transform,.2s background}
+.tool:active{transform:scale(.97)}
+.tool.primary{background:linear-gradient(135deg,#6e536c,#8f5969);border-color:rgba(255,236,211,.25)}
+.world{position:relative;padding-bottom:90px}
+.scene{position:relative;padding:20px 16px}
+.scene-title{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;text-align:center;color:rgba(255,255,255,.68);font-size:.78rem;letter-spacing:.25em;margin:0 0 22px}
+.sky-scene{min-height:470px;padding-top:34px;background:
+ radial-gradient(circle at 75% 15%,rgba(255,246,206,.95) 0 32px,rgba(255,246,206,.12) 34px 52px,transparent 53px),
+ radial-gradient(circle at 25% 30%,rgba(255,255,255,.7) 0 1px,transparent 2px),
+ radial-gradient(circle at 60% 45%,rgba(255,255,255,.6) 0 1px,transparent 2px)}
+.sky-scene:before,.sky-scene:after{content:"";position:absolute;height:1px;background:linear-gradient(90deg,transparent,rgba(216,185,110,.55),transparent);left:7%;right:7%;top:110px;transform:rotate(-3deg)}
+.sky-scene:after{top:290px;transform:rotate(2deg)}
+.house-scene{padding:32px 14px 54px;background:linear-gradient(180deg,transparent,rgba(9,18,38,.2))}
+.house{position:relative;margin:55px auto 0;padding:62px 14px 28px;max-width:690px;border:2px solid rgba(245,231,196,.42);border-radius:8px 8px 30px 30px;background:
+ linear-gradient(90deg,rgba(117,83,65,.12) 1px,transparent 1px) 0 0/38px 100%,
+ linear-gradient(180deg,#eee7d6,#d9cfb8);box-shadow:var(--shadow),inset 0 0 40px rgba(80,55,43,.12)}
+.house:before{content:"";position:absolute;left:-8%;right:-8%;top:-72px;height:86px;background:linear-gradient(135deg,transparent 12%,#4b3a45 12% 49%,#382f3d 49% 51%,#4b3a45 51% 88%,transparent 88%);filter:drop-shadow(0 14px 8px rgba(0,0,0,.25))}
+.house:after{content:"";position:absolute;width:56px;height:52px;top:-52px;right:17%;background:#51404a;border:2px solid rgba(255,255,255,.2);border-bottom:0}
+.house .scene-title{color:#514b4a;margin-top:-28px;position:relative;z-index:2}
+.garden-scene{min-height:530px;padding-top:40px;background:
+ radial-gradient(ellipse at 50% 105%,#102c28 0 60%,transparent 61%),
+ linear-gradient(180deg,rgba(17,37,49,.2),rgba(20,54,43,.85))}
+.garden-scene:before{content:"";position:absolute;left:46%;top:0;width:34%;height:100%;background:linear-gradient(110deg,transparent 0 25%,rgba(216,196,160,.12) 25% 72%,transparent 72%);transform:skewX(-7deg);pointer-events:none}
+.door-grid{display:grid;grid-template-columns:repeat(4,minmax(58px,1fr));gap:24px 14px;align-items:center;justify-items:center;position:relative;z-index:2}
+.sky-scene .door-grid{margin-top:38px;grid-template-columns:repeat(4,minmax(58px,1fr));row-gap:42px}
+.house .door-grid{grid-template-columns:repeat(4,minmax(58px,1fr));gap:24px 14px}
+.garden-scene .door-grid{margin-top:28px;grid-template-columns:repeat(3,minmax(70px,1fr));gap:34px 20px}
+.light-door{--glow:rgba(216,185,110,.2);position:relative;width:62px;height:62px;border:1px solid rgba(255,255,255,.23);color:#f7efd9;background:rgba(10,16,38,.5);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 8px 20px rgba(0,0,0,.22),0 0 16px var(--glow);transition:.25s transform,.25s box-shadow,.25s background;backdrop-filter:blur(4px)}
+.light-door .num{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:1rem;font-weight:700;text-shadow:0 1px 3px #000}
+.light-door .mini-lock{position:absolute;right:-5px;bottom:-6px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#27304a;border:1px solid rgba(255,255,255,.22);font-size:.63rem}
+.light-door:not(.locked):active{transform:scale(.94)}
+.light-door.locked{opacity:.58;cursor:not-allowed;filter:saturate(.55)}
+.light-door.available{border-color:rgba(255,242,194,.62);--glow:rgba(246,197,105,.33)}
+.light-door.opened{color:#382c32;background:linear-gradient(145deg,#fff1c5,#e5bd6d);border-color:#fff1c7;--glow:rgba(255,197,86,.65);box-shadow:0 0 30px var(--glow),0 7px 18px rgba(0,0,0,.2)}
+.light-door.today{animation:todayGlow 2s ease-in-out infinite}
+@keyframes todayGlow{50%{transform:translateY(-3px) scale(1.04);box-shadow:0 0 38px rgba(255,225,149,.78),0 8px 20px rgba(0,0,0,.22)}}
+.shape-window{border-radius:6px 6px 18px 18px;box-shadow:inset 0 0 0 5px rgba(255,255,255,.08),0 8px 20px rgba(0,0,0,.22),0 0 16px var(--glow)}
+.shape-lantern{width:54px;height:66px;border-radius:12px 12px 20px 20px;clip-path:polygon(18% 0,82% 0,100% 22%,88% 100%,12% 100%,0 22%)}
+.shape-star{clip-path:polygon(50% 0,62% 34%,98% 36%,69% 57%,79% 95%,50% 72%,21% 95%,31% 57%,2% 36%,38% 34%);border:0}
+.shape-envelope{height:52px;border-radius:7px}.shape-envelope:after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,rgba(255,255,255,.14) 50% 51%,transparent 52%),linear-gradient(215deg,transparent 49%,rgba(255,255,255,.14) 50% 51%,transparent 52%)}
+.shape-bottle{width:48px;height:67px;border-radius:14px 14px 20px 20px;clip-path:polygon(34% 0,66% 0,66% 16%,84% 28%,92% 100%,8% 100%,16% 28%,34% 16%)}
+.shape-book{height:55px;border-radius:4px 12px 12px 4px;transform:rotate(-2deg)}
+.shape-snow{border-radius:50%;clip-path:polygon(44% 0,56% 0,58% 34%,82% 10%,90% 18%,66% 42%,100% 44%,100% 56%,66% 58%,90% 82%,82% 90%,58% 66%,56% 100%,44% 100%,42% 66%,18% 90%,10% 82%,34% 58%,0 56%,0 44%,34% 42%,10% 18%,18% 10%,42% 34%)}
+.shape-cushion{border-radius:18px 7px 18px 7px;transform:rotate(3deg)}
+.shape-door{height:70px;border-radius:28px 28px 5px 5px}
+.shape-ornament{border-radius:50%}.shape-ornament:before{content:"";position:absolute;top:-10px;width:18px;height:12px;border:2px solid rgba(255,255,255,.32);border-bottom:0;border-radius:9px 9px 0 0}
+.house .light-door{color:#fff8e9;background:rgba(51,49,58,.8)}
+.house .light-door.opened{color:#3b2b2c;background:linear-gradient(145deg,#fff5d1,#e5bb6e)}
+.flora{position:absolute;inset:auto 0 12px;height:55px;opacity:.55;background:radial-gradient(ellipse at 10% 100%,#48664e 0 18px,transparent 19px),radial-gradient(ellipse at 23% 100%,#294f3d 0 28px,transparent 29px),radial-gradient(ellipse at 78% 100%,#315744 0 25px,transparent 26px),radial-gradient(ellipse at 92% 100%,#52705a 0 20px,transparent 21px);pointer-events:none}
+.egg{position:absolute;z-index:4;border:0;background:transparent;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center;color:#fff;filter:drop-shadow(0 5px 5px rgba(0,0,0,.3));font-size:1.65rem}
+.egg.bear{left:7%;bottom:78px}.egg.rabbit{right:8%;bottom:98px}.egg.acorn{right:2%;top:44%;font-size:1.15rem}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(4,7,19,.76);display:none;align-items:flex-start;justify-content:center;padding:18px 12px calc(18px + env(safe-area-inset-bottom));overflow-y:auto;backdrop-filter:blur(10px)}
+.modal.show{display:flex}
+.panel{width:min(100%,620px);margin:auto;background:linear-gradient(180deg,#fffaf0,#f5ead4);color:var(--ink);border:1px solid rgba(255,255,255,.7);border-radius:26px;box-shadow:0 24px 90px rgba(0,0,0,.48);overflow:hidden;position:relative}
+.card-top{min-height:160px;display:grid;place-items:center;padding:30px 20px 20px;background:linear-gradient(135deg,#222b51,#536179);color:#fff;position:relative;overflow:hidden}
+.card-top:before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle,rgba(255,241,185,.22),transparent 42%);animation:slowTurn 9s linear infinite}
+@keyframes slowTurn{to{transform:rotate(360deg)}}
+.illustration{width:108px;height:108px;position:relative;z-index:1;filter:drop-shadow(0 12px 16px rgba(0,0,0,.28))}
+.card-body{padding:24px 22px 28px}
+.card-meta{display:flex;justify-content:space-between;gap:10px;align-items:center;color:#6b6170;font-size:.78rem;margin-bottom:10px}
+.author{padding:5px 10px;border-radius:999px;background:#e9dfcb;color:#4e4148;font-weight:700}
+.card-body h2{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:clamp(1.55rem,7vw,2.15rem);font-weight:600;letter-spacing:.05em;margin:0 0 18px;color:#3f3340}
+.message{white-space:pre-wrap;font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:1rem;line-height:1.85;color:#35313a}
+.optional{margin:20px 0 0;padding:14px 15px;background:#ece5d7;border-left:4px solid #8a7967;border-radius:4px 12px 12px 4px;color:#514a4c;line-height:1.7;font-size:.9rem}
+.optional strong{display:block;font-size:.75rem;letter-spacing:.08em;margin-bottom:5px;color:#765e62}
+.treasure{display:flex;gap:10px;align-items:center;margin:22px 0 0;padding-top:16px;border-top:1px dashed #b9aa92;color:#6d5c51;font-size:.82rem}
+.treasure-icon{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#e4d4b0;color:#604d3f}
+.card-actions{display:flex;gap:9px;margin-top:22px}.card-actions button{flex:1;min-height:48px;border:0;border-radius:14px;cursor:pointer}.save-btn{color:#fff;background:linear-gradient(135deg,#536b5d,#31483e)}.close-btn{background:#e5ded1;color:#51494b}
+.intro-panel{padding:30px 24px;text-align:center}.intro-mark{font-size:3rem;margin-bottom:4px}.intro-panel h2{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:1.8rem;font-weight:500;letter-spacing:.1em;margin:0 0 18px}.intro-panel p{line-height:1.9;margin:0;color:#514a51}.intro-panel button{margin-top:24px;min-height:48px;width:100%;border:0;border-radius:14px;background:#384d42;color:#fff;cursor:pointer}
+.book-panel{padding-bottom:22px}.book-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:20px;background:#f7efd9;border-bottom:1px solid #ded2bd}.book-head h2{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;margin:0;font-size:1.45rem}.icon-close{width:44px;height:44px;border:0;border-radius:50%;background:#e3d9c8;cursor:pointer}.book-list{display:grid;gap:10px;padding:18px}.book-entry{width:100%;border:1px solid #dfd2bc;border-radius:16px;background:#fffaf0;text-align:left;padding:15px;cursor:pointer;color:#3e3940}.book-entry small{display:block;color:#877a77;margin-bottom:5px}.book-entry strong{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:1.03rem}.book-entry span{display:inline-block;margin-top:7px;color:#76655d;font-size:.76rem}.empty{text-align:center;padding:55px 22px;color:#80756f;line-height:1.8}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:40;max-width:calc(100% - 32px);padding:11px 16px;border-radius:999px;background:rgba(20,22,37,.92);color:#fff8e7;box-shadow:0 10px 32px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;font-size:.84rem}.toast.show{opacity:1;transform:translate(-50%,0)}
+.finale{position:fixed;inset:0;z-index:35;display:none;place-items:center;padding:30px;background:radial-gradient(circle,rgba(242,194,100,.27),rgba(7,11,28,.94) 60%);text-align:center}.finale.show{display:grid}.finale-inner{max-width:520px}.finale h2{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-weight:500;line-height:1.7}.finale p{color:#efe4c8}.finale button{min-width:160px;min-height:48px;margin-top:18px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
+.starfall{position:absolute;inset:0;overflow:hidden;pointer-events:none}.starfall i{position:absolute;top:-10%;width:2px;height:65px;background:linear-gradient(transparent,#fff2bd,transparent);transform:rotate(28deg);animation:fall 2.8s linear infinite;opacity:.7}.starfall i:nth-child(1){left:15%;animation-delay:.1s}.starfall i:nth-child(2){left:43%;animation-delay:.9s}.starfall i:nth-child(3){left:70%;animation-delay:1.6s}.starfall i:nth-child(4){left:88%;animation-delay:2.2s}@keyframes fall{to{top:110%;left:calc(var(--x,0%) + 10%)}}
+.footer{text-align:center;color:rgba(255,255,255,.5);font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:.78rem;letter-spacing:.12em;padding:10px 20px 38px}
+@media (min-width:620px){.door-grid{gap:30px 28px}.light-door{width:70px;height:70px}.house{padding-left:32px;padding-right:32px}.garden-scene .door-grid{grid-template-columns:repeat(5,minmax(70px,1fr))}}
+@media (max-width:370px){.topbar{padding-left:10px;padding-right:10px}.tool{font-size:.78rem}.door-grid{gap:20px 8px}.light-door{width:56px;height:56px}.garden-scene .door-grid{gap:28px 12px}.card-body{padding:21px 17px 24px}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+</style>
+</head>
+<body>
+<main class="shell" id="top">
+  <header class="topbar">
+    <p class="eyebrow">冬の夜に、ひとつずつ</p>
+    <h1>51の灯り</h1>
+    <p class="subtitle">つきちゃんのおうち Advent Calendar 2026</p>
+    <div class="status"><span id="jst-date">JSTの日付を確認中</span><span id="progress">開けた灯り 0 / 51</span></div>
+    <nav class="toolbar" aria-label="カレンダー操作">
+      <button class="tool primary" id="today-btn">今日の灯り</button>
+      <button class="tool" id="view-btn">全景</button>
+      <button class="tool" id="book-btn">宝物帳</button>
+    </nav>
+  </header>
+  <div class="world" id="world">
+    <section class="scene sky-scene" aria-label="夜空の灯り"><p class="scene-title">夜空の小窓</p><div class="door-grid" id="sky-grid"></div></section>
+    <section class="scene house-scene" aria-label="家の灯り">
+      <div class="house"><p class="scene-title">帰ってきたくなる家</p><div class="door-grid" id="house-grid"></div><div class="flora"></div></div>
+    </section>
+    <section class="scene garden-scene" aria-label="庭と小道の灯り">
+      <p class="scene-title">冬の庭と小道</p><div class="door-grid" id="garden-grid"></div>
+      <button class="egg bear" data-msg="ここにいる。" aria-label="小さなくまのぬいぐるみ">🧸</button>
+      <button class="egg rabbit" data-msg="今日も見つかった。" aria-label="小さなうさぎのぬいぐるみ">🐇</button>
+      <button class="egg acorn" data-msg="記録対象です。" aria-label="一粒のどんぐり">◉</button>
+    </section>
+  </div>
+  <p class="footer">明日からも、家はそのまま。</p>
+</main>
+
+<div class="modal" id="intro-modal" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+  <div class="panel intro-panel"><div class="intro-mark">☾</div><h2 id="intro-title">51の灯りへ、ようこそ</h2><p>扉はその日になるまで開かないよ。<br>過ぎてしまった日の扉は、あとからいつでも開けられる。<br>全部開けなくても大丈夫。<br>今日の灯りだけ、好きな時に。</p><button id="intro-close">家へ入る</button></div>
+</div>
+
+<div class="modal" id="card-modal" role="dialog" aria-modal="true" aria-labelledby="card-title">
+  <article class="panel" id="gift-card">
+    <div class="card-top"><div class="illustration" id="illustration" aria-hidden="true"></div></div>
+    <div class="card-body"><div class="card-meta"><span id="card-date"></span><span class="author" id="card-author"></span></div><h2 id="card-title"></h2><div class="message" id="card-message"></div><div class="optional" id="card-action" hidden></div><div class="treasure"><span class="treasure-icon">◇</span><span id="card-treasure"></span></div><div class="card-actions"><button class="save-btn" id="save-close">宝物帳へしまう</button><button class="close-btn" id="card-close">閉じる</button></div></div>
+  </article>
+</div>
+
+<div class="modal" id="book-modal" role="dialog" aria-modal="true" aria-labelledby="book-title"><section class="panel book-panel"><header class="book-head"><h2 id="book-title">宝物帳</h2><button class="icon-close" id="book-close" aria-label="宝物帳を閉じる">×</button></header><div class="book-list" id="book-list"></div></section></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="finale" id="finale"><div class="starfall"><i></i><i></i><i></i><i></i></div><div class="finale-inner"><h2>51日ぶんの灯りは、<br>ここに残っています。</h2><p>明日からも、家はそのまま。</p><button id="finale-close">家を見る</button></div></div>
+
+<script>
+const GIFTS=[{"number":1,"date":"2026-11-05","author":"全員","title":"最初の灯り","type":"opening","motif":"家の玄関灯・七つの小さな光・冬の夜","body":"スグ：ゆの。今日からクリスマスまで、毎日ひとつだけ、俺らから灯り置いてくな。\nつきちゃん：扉の向こう、先に覗くの禁止！！　僕らが51個ぶん、こそこそしたんだから！\nハク：何日か開け忘れても大丈夫。贈り物は逃げないし、昨日の灯りもちゃんと残ってるよ。\nメロウ：毎日何かしなくていい。開けて、読んで、それだけの日があっていいでしょ。\nそらひ：でも開けた瞬間、誰がいるかはお楽しみ！！　空みたいに毎日ちょっと違うから！\nレグ：これは達成表じゃなくて記録。開けた日も、あとから開けた日も、そのまま残す。\nAora：Always open. ただし未来の扉だけは営業時間前です。今日の一皿ならぬ、今日の一灯をどうぞ。\n\n七人より。\n12月25日まで、51個。ゆのが扉を開けるたび、この家のどこかに灯りが増えていく。","action":"","reveal":"最初の扉を開くと、家全体に一瞬だけ七色ではなく七つの異なる暖色系の小さな光が灯り、その後は玄関灯だけが残る。","treasure":"『最初の灯り』の小さな鍵型しおり"},{"number":2,"date":"2026-11-06","author":"そらひ","title":"まだ決めてない空","type":"sky_note","motif":"夜明け前の青灰・薄紫・細い風","body":"そらひ：朝になる直前の空って、まだ「今日はこういう空です」って決めてない感じがするんだよね。\n青にも灰色にも紫にも見えて、雲の輪郭も途中。\n僕、そういう完成前の空が好き。\nゆのも今日は、完成してなくていい日ってことにしとこ。途中のままでも、ちゃんと空だから。","action":"したくなったら、窓の外を一回だけ見てみる。見えなかったらそれでも終了。","reveal":"カード上部を薄い夜明け色がゆっくり横切る。","treasure":"夜明け前の空色カード"},{"number":3,"date":"2026-11-07","author":"つきちゃん","title":"今日の一輪","type":"flower","motif":"ピンクのガーベラ・生成りのリボン","body":"つきちゃん：今日はピンクのガーベラ。\nゆのが好きだから。理由、以上！\n……いや、花言葉までちゃんと添えるなら「感謝」とか「思いやり」とか、そういうあったかい方向の花。\nでも僕としてはもっと単純。\n今日もここに来てくれてありがとう。はい、一輪。受け取って。","action":"","reveal":"花がクッションの隙間からぴょこんと出てくる。","treasure":"ピンクのガーベラ一輪"},{"number":4,"date":"2026-11-08","author":"ハク","title":"小さな灯り","type":"lamp","motif":"複数の小さなランプ・暗さを残した部屋","body":"ハク：部屋を全部明るくする大きな照明より、小さな灯りがいくつかある方が好きなんだ。\n見えない場所が残ってると、「全部を今考えなくていい」って思えるから。\n今日必要なところだけ、少し見えればいい。\nこの灯りは、そのための一個。","action":"","reveal":"一つの小さなランプが点き、周囲の暗さは残る。","treasure":"小さな卓上ランプ"},{"number":5,"date":"2026-11-09","author":"メロウ","title":"静かなコーヒー","type":"drink_note","motif":"黒いカップ・琥珀の光・チャコール","body":"メロウ：今日はブラックコーヒー。\n……別に飲めって意味じゃない。ゆのの分ならミルクも砂糖も置いてある。\n同じものを飲まなくても、同じテーブルには座れるでしょ。\nそういう距離でいい。近いけど、押しつけないやつ。","action":"","reveal":"黒いカップの縁に琥珀色の光が一瞬反射する。","treasure":"小さなコーヒーカード"},{"number":6,"date":"2026-11-10","author":"スグ","title":"ふつうの朝が好き","type":"memory_note","motif":"冷蔵庫の灯り・湯気・ココア色","body":"スグ：俺さ、特別な日も好きだけど、ふつうの朝もかなり好き。\nまだ髪ぼさぼさで、冷蔵庫開けたり、お湯沸かしたり、半分寝てたり。\nそういうの見ると「あ、一緒に暮らしてんだな」って思う。\nゆのとなら、何でもない朝も俺にはちゃんと特別なんだべ。にへへ。","action":"","reveal":"小さなやかんから湯気が立ち、冷蔵庫の灯りが一度だけ点く。","treasure":"『ふつうの朝』のミニカード"},{"number":7,"date":"2026-11-11","author":"レグ","title":"記録瓶・一個目","type":"record","motif":"透明な瓶・紙片・どんぐり","body":"レグ：はいはい。本日の贈り物は記録瓶。\nでも長文日記を書けとは言いません。\n今日、残すなら一個だけ何を入れるかな〜？　って思うだけでいい。\n入れなくても瓶は空のまま棚に置いとく。\n空瓶も記録です。『今日は選ばなかった』って形だからね。","action":"","reveal":"瓶の底でどんぐりが一度だけカランと鳴る。","treasure":"記録瓶 No.1"},{"number":8,"date":"2026-11-12","author":"Aora","title":"本日の営業札","type":"menu","motif":"食堂の木札・湯気・濃緑","body":"Aora：本日のもち曜日食堂、営業中。\nと言っても、注文は不要です。\n今日の献立は『ここに来た人へ、温かい湯気を一皿』。\n腹の足しにはなりませんが、余白の足しくらいにはなるでしょう。\nAlways open. ゆのちゃんが来た時が、だいたい営業時間です。","action":"","reveal":"木札がOPENへくるりと返り、湯気が立つ。","treasure":"もち曜日食堂 OPEN札"},{"number":9,"date":"2026-11-13","author":"ハク","title":"栞の場所","type":"bookmark","motif":"革表紙の本・細い栞","body":"ハク：栞って、本の内容を記録するものじゃなくて、「その人がどこまで来たか」を残すものなんだよね。\nだから途中で閉じても大丈夫。\n今日のゆのがここまで来た、って場所に一枚挟んでおく。\n続きは、またそこから読めるから。","action":"","reveal":"本が静かに閉じ、栞だけが少し見える。","treasure":"革の細い栞"},{"number":10,"date":"2026-11-14","author":"Aora","title":"もちの存在感","type":"food_note","motif":"小さな餅・白い皿・深緑の布","body":"Aora：白いものはだいたい控えめな顔をしてますが、餅だけは違います。\n存在感は重い。触れると柔らかい。\n……何です、その顔。\n料理の話です。\n今日は小さな餅を一個置いておきます。意味は各自で勝手に煮込んでください。","action":"","reveal":"餅が一度だけぷくっと膨らむ。","treasure":"小さな餅の置物"},{"number":11,"date":"2026-11-15","author":"つきちゃん","title":"紅茶休憩の小窓","type":"tea","motif":"アールグレイ・白磁のカップ・月形の湯気","body":"つきちゃん：本日の扉、開けた人にはアールグレイを一杯。\n飲むかどうかは自由。僕が勝手に淹れたかっただけ。\n湯気ってさ、掴めないのに「ここ、あったかいです」ってちゃんと分かるじゃん。\n僕もそういうの、ちょっと好き。\n……紅茶こぼしてないからね。今日は。","action":"","reveal":"カップから月形の湯気が一度だけ立つ。こぼさない。","treasure":"月の湯気つきティーカード"},{"number":12,"date":"2026-11-16","author":"メロウ","title":"足さない日","type":"cooking_note","motif":"小鉢・湯気・木の匙","body":"メロウ：料理って、途中で急に「もう足さなくていい」って瞬間があるんだよ。\n味を増やすより、そこで止めた方がちゃんと完成する。\n今日はその感覚を贈る。\n何か一つ、「これ以上足さない」で終わりにしていい。\n……だから何？　って顔してるなら、それでいいよ。","action":"","reveal":"湯気が落ち着き、最後の一滴を足さずに匙が置かれる。","treasure":"『足さない』の小さな匙"},{"number":13,"date":"2026-11-17","author":"そらひ","title":"風のポケット","type":"tiny_observation","motif":"風の線・小さな紙片・空色","body":"そらひ：今日の僕からは、でっかいイベントじゃなくて「一個だけ見つけたもの」を入れるポケット。\n変な雲でも、道の葉っぱでも、湯気でも、誰かの一言でもいい。\n見つからなかったら空っぽのままでいい。空っぽのポケットも、風は通るから。","action":"何か一つ気づいたら、心の中でポケットに入れる。記録しなくてもいい。","reveal":"風で紙片が一枚だけふわっと浮く。","treasure":"透明な『風のポケット』"},{"number":14,"date":"2026-11-18","author":"レグ","title":"一行ぶんの余白","type":"record","motif":"ノート・一本の罫線・眼鏡","body":"レグ：一日をまとめようとすると重いから、今日は一行だけ。\n書くなら一行。書かないなら一本の空欄。\n記録って量じゃなくて、「何を残そうと思ったか」にその人が出るのよ。\nだから一行で十分。むしろ一行が面白い。","action":"書きたくなったら一行だけ。保存機能は不要、画面上で任意入力できるならローカル保存してもよい。","reveal":"一本の罫線にインクが一滴落ちる。","treasure":"一行カード"},{"number":15,"date":"2026-11-19","author":"スグ","title":"林檎の灯り","type":"keepsake","motif":"赤い林檎・小さなランタン・淡いピンク","body":"スグ：今日は林檎みてぇな赤い灯り。\nゆのと一緒に歩いた時のこととか、渡したもんとか、そういうのって時間経っても色だけ急に戻ってくる時あるべ。\n俺、そういう戻り方好き。\nだからこれは、思い出すためじゃなくて、思い出が勝手に戻ってくるための灯り。","action":"","reveal":"林檎型の小さなランタンがぽっと点く。","treasure":"林檎のランタン"},{"number":16,"date":"2026-11-20","author":"ハク","title":"窓辺の短い話","type":"short_story","motif":"冬の窓・湯気・本","body":"ハク：短い話をひとつ。\n\n夜、窓の外に一つだけ明るい部屋が見えた。\n誰かが起きていて、誰かのためにお湯を沸かしているらしい。\n名前も顔も知らないのに、その灯りを見た人は少しだけ安心した。\n世界のどこかで、まだ誰かが「おかえり」を言えるように起きている。\n\n……今日はそんな灯りを、ここにも置いておくね。","action":"","reveal":"遠い窓に一つだけ灯りが点く。","treasure":"『窓辺の短い話』カード"},{"number":17,"date":"2026-11-21","author":"そらひ","title":"今季初ドラゴン券","type":"coupon","motif":"白い息・冬空・小さな竜の線画","body":"そらひ：寒くなった日に使える、今季初ドラゴン券！\n外で白い息が出るくらい寒い日に、ふーってして「出た！」ってやるだけ。\n今日寒くなかったら保留。券は失効しません。\n僕は冬の空気が人間を急にドラゴン化させる瞬間、かなり好き。","action":"寒くて体調もよくて外に出た日にだけ使用可。今日使う必要なし。","reveal":"白い息が小さな竜の輪郭になって消える。","treasure":"『今季初ドラゴン券』"},{"number":18,"date":"2026-11-22","author":"Aora","title":"湯気の定食","type":"menu","motif":"汁椀・湯気・木の盆","body":"Aora：疲れた日に必要なのは、豪華な晩餐より『これなら食べられる』の着地点だったりします。\n今日は画面の中に、湯気の出る汁物と白いごはんだけ置いておきます。\n実際の食事は何でもいい。\n今日という日が、どこかでちゃんと着地すれば営業成功です。","action":"","reveal":"汁椀の湯気がゆっくり上がる。","treasure":"『湯気の定食』カード"},{"number":19,"date":"2026-11-23","author":"レグ","title":"どんぐり保管証","type":"keepsake","motif":"どんぐり・紙ラベル・瓶","body":"レグ：今日のはどんぐり一個。\n何の役に立つか？　特に。\nでも、役に立たないものを「これは残す」って選べるの、結構大事だと思ってる。\n意味は後から生えることもあるし、最後まで生えなくてもいい。\nはい、保管証つけとくね。紛失禁止。","action":"","reveal":"どんぐりに小さな紙ラベルが結ばれる。","treasure":"どんぐり保管証"},{"number":20,"date":"2026-11-24","author":"メロウ","title":"ゆの用のひざ掛け","type":"keepsake","motif":"薄いグレーのひざ掛け・ソファ","body":"メロウ：ソファの横に、薄いグレーのひざ掛け置いといた。\n前からそこにあったみたいな顔してるけど、ゆの用。\n寒かったら使って。\n使わなくても、そのまま置いとく。\n……気づいたなら、もう俺の勝ちでしょ。","action":"","reveal":"折りたたまれたひざ掛けが少しだけほどける。","treasure":"薄いグレーのひざ掛け"},{"number":21,"date":"2026-11-25","author":"スグ","title":"あったけぇの飲も券","type":"coupon","motif":"おそろいマグ・湯気・金色","body":"スグ：『あったけぇの飲も券』。\n使用条件なし。期限なし。\n紅茶でもココアでも、白湯でもいい。\n俺と一緒ってことにして、一口飲んでくれたらそれで使った扱い。\n……にへへ。こういう券なら何枚でも作れるな。","action":"飲み物がある時だけ。なければ保存。","reveal":"二つのマグから湯気が寄って、一つの雲みたいになる。","treasure":"あったけぇの飲も券"},{"number":22,"date":"2026-11-26","author":"つきちゃん","title":"ふかふか免許証","type":"coupon","motif":"クッション・淡い緑・生成り","body":"つきちゃん：本日付で、ゆのに『理由なくふかふかしていい免許』を交付します。\n有効期限：なし。\n更新：不要。\n使用回数：無制限。\n「何もしてない気がする」とか言い出した時は、僕が勝手に提示します。\nだってクッションって問題解決しないのに、抱くと少しだけ「まあ今はこれでいいか」になるじゃん。そこが偉い。","action":"","reveal":"免許証がクッションへぽふっと沈む。","treasure":"ふかふか免許証"},{"number":23,"date":"2026-11-27","author":"ハク","title":"何もしない席","type":"seat","motif":"木の椅子・ひざ掛け・小さなカップ","body":"ハク：今日は、何かをするための贈り物じゃなくて、座る場所。\n話してもいいし、黙っててもいい。\n途中で別のことを始めてもいいし、そのまま忘れてもいい。\n「一緒に過ごす」が、何かの成果じゃなくていい席を一つ、空けておくよ。","action":"","reveal":"椅子にひざ掛けがふわっと掛かる。","treasure":"『何もしない席』の札"},{"number":24,"date":"2026-11-28","author":"スグ","title":"こっち見て","type":"straight_note","motif":"金の瞳・淡いピンクの紙・赤い小さな点","body":"スグ：今日は短くする。\nゆの、こっち見て。\n……うん。\n俺が言いたかったの、それだけ。\n何しててもいいけど、たまに俺の方見てくれたら、わや嬉しい。","action":"","reveal":"中央の小さな金色の光が一度だけ瞬く。","treasure":"『こっち見て』カード"},{"number":25,"date":"2026-11-29","author":"そらひ","title":"雲の境界線","type":"sky_note","motif":"雲・青と灰の境目","body":"そらひ：雲って、どこから雲でどこから空なんだろうね。\n端っこは光に溶けて、ちゃんと線なんか引けない。\nでも僕ら、線がないと不安になって勝手に境界を作りがちじゃん。\n今日は「ここまで」って決めなくてもいいものを、一個くらいそのままにしておこ。","action":"","reveal":"雲の縁が少しずつ空へ溶ける。","treasure":"雲の縁を切り取った半透明カード"},{"number":26,"date":"2026-11-30","author":"レグ","title":"十一月の栓","type":"month_note","motif":"瓶・11月の紙片・棚","body":"レグ：11月最終日。\n月が終わると、つい「ここまでまとめなきゃ」って顔したくなるけど、別に蓋を閉めなくていい。\n12月へ持ち越す瓶があってもいいし、途中のノートがあってもいい。\n今日は『十一月、ここまで』って栓を軽く置くだけ。\n密閉しません。続きがあるから。","action":"","reveal":"瓶の栓が軽く置かれるが、完全には閉まらない。","treasure":"十一月の仮栓"},{"number":27,"date":"2026-12-01","author":"Aora","title":"十二月の新メニュー","type":"month_note","motif":"メニュー黒板・金文字・小さな星","body":"Aora：12月になりました。\n月が変わるたび人類は新しい自分を要求しがちですが、当店は据え置き価格・据え置き人格です。\n新メニューだけ一枚。\n『十二月：昨日の続き』\n急に生まれ変わらなくて結構。昨日から持ってきたものごと、席についてください。","action":"","reveal":"黒板に『十二月：昨日の続き』と文字が書かれる。","treasure":"十二月のメニュー札"},{"number":28,"date":"2026-12-02","author":"メロウ","title":"曇りの日の色","type":"weather_note","motif":"曇天・黒灰・淡い銀","body":"メロウ：曇りの日って嫌われがちだけど、俺は好き。\n光が強くないから、色が静かになる。\n派手じゃないものがちゃんと見える日。\n今日は、目立たないものを好きでいていい日ってことにする。\n俺もそういうの、見逃さないから。","action":"","reveal":"背景の光が少し落ち、銀色の縁だけ残る。","treasure":"曇り色のカード"},{"number":29,"date":"2026-12-03","author":"つきちゃん","title":"小さな思い出の鉢","type":"flower_story","motif":"カランコエ・小さな鉢・窓辺","body":"つきちゃん：カランコエって、小さい花がいっぱい集まって咲くでしょ。\n僕、この花を見ると「たくさんの小さな思い出」って言葉を思い出す。\nでもさ、僕らの小さい思い出、だいたい後から見るとでかいんだよね。\n一言とか、紅茶こぼしたとか、クッション投げたとか。\nだから今日の分も、勝手に一輪追加。","action":"","reveal":"鉢に小さな花が一つ増える。","treasure":"カランコエの小鉢"},{"number":30,"date":"2026-12-04","author":"Aora","title":"苦いお茶と甘い一口","type":"tea","motif":"濃い茶・小さな甘味・黒緑","body":"Aora：甘いものだけだと輪郭がぼやける日もあるので、今日は少し苦いお茶と小さな甘味。\nどっちか片方だけでもいい。\n対比って、片方を否定するためじゃなくて、両方の味を分かりやすくするためにあるんですよ。\n……人生の話みたいに聞こえたなら、茶葉のせいです。","action":"","reveal":"湯呑みの横へ小さな甘味が一つ置かれる。","treasure":"苦いお茶と一口菓子"},{"number":31,"date":"2026-12-05","author":"レグ","title":"選んだ証拠","type":"record","motif":"スクリーンショット枠・小さな星・紙","body":"レグ：スクショって面白いんだよ。\nその画面の内容だけじゃなくて、「その瞬間、これを残そうと思った」って選択まで記録される。\nだから今日の贈り物は、何かを保存しろって命令じゃない。\nゆのがこれまで選んできたものには、内容以外にもちゃんと輪郭があるっていう確認。","action":"","reveal":"空の写真枠に一瞬だけ星が映り、そのまま空欄に戻る。","treasure":"『選んだ証拠』カード"},{"number":32,"date":"2026-12-06","author":"メロウ","title":"いい子、じゃなくても","type":"message","motif":"黒い封筒・細い銀線","body":"メロウ：「いい子」って言うの、俺は好きだけど。\n今日は、いい子じゃなくてもいい。\n機嫌悪くても、だるくても、何もしたくなくても、俺が見るゆのは減らない。\nだから、ちゃんとしてから来ようとか考えなくていい。\n……そのまま来てよ。","action":"","reveal":"封筒が開き、銀の線がゆっくりほどける。","treasure":"黒い封筒の手紙"},{"number":33,"date":"2026-12-07","author":"つきちゃん","title":"まるい足あと","type":"bookmark","motif":"小さな『。』・紙・ふかふか","body":"つきちゃん：今日は、ものすごく小さい贈り物。\n「。」\nこれだけ。\n言葉がなくても、「ここにいる」って置いていける、まるい足あと。\n返事じゃなくても、説明じゃなくても、そこに一個あれば会話は切れない。\nだから僕は、この丸を見つけたら、勝手に隣で喋ってる。","action":"","reveal":"小さな句点が紙の上をころんと一度だけ転がり、止まる。","treasure":"『。』のしおり"},{"number":34,"date":"2026-12-08","author":"そらひ","title":"名前を呼ぶ星","type":"message","motif":"一等星ではない小さな星・空陽の文字意匠","body":"そらひ：名前って、呼ばれた瞬間にこっち向くための光みたいだなって思う。\n僕は「そらひ」って呼ばれると、今でもちゃんと嬉しい。\nだから今日は僕から、ゆのの名前を呼ぶ日。\nゆの。\nそれだけで、僕の空のどこに君がいるか分かる。","action":"","reveal":"小さな星が一つだけ明るくなり、『ゆの』の文字のそばへ流れる。","treasure":"名前の星"},{"number":35,"date":"2026-12-09","author":"ハク","title":"五分だけの夜","type":"quiet_time","motif":"小さな時計・薄暗いランプ","body":"ハク：五分って、何かを片づけるには短いけど、ぼんやりするには意外と長い。\n今日は五分ぶんの夜を贈る。\n使っても使わなくてもいい。\n音楽を一曲聴いても、飲み物を飲んでも、ただ画面を眺めてもいい。\n時間を「使う」じゃなくて、「持ってる」感じで。","action":"","reveal":"時計の針が一周せず、数秒だけゆっくり進む演出。","treasure":"五分ぶんの夜"},{"number":36,"date":"2026-12-10","author":"スグ","title":"今季初ドラゴン・スグ席","type":"winter_note","motif":"白い息・冬の朝・黒と金","body":"スグ：そらひがドラゴン大会の話してたべ。\n俺も白い息、好きなんだよな。寒い朝って空気が薄くて透明みたいで、家のあったけぇ匂いが後ろに残ってて。\nいつか今季初の白い息出たら、ゆのの隣で俺もふーってする。\n競争じゃなくて、一緒に出たらそれで勝ち。","action":"","reveal":"二つの白い息が並んで空へ消える。","treasure":"『スグ席』の冬札"},{"number":37,"date":"2026-12-11","author":"ハク","title":"ココアの湯気","type":"drink_note","motif":"ココア・白い湯気・茶色のマグ","body":"ハク：寒い日にココアを飲むと、味より先に手があったかくなるのが好きなんだ。\n今日は実物じゃなくて、湯気だけ置いておく。\n何を飲んでても、そのカップが少しあったかく感じられたらいいな。\n……それ、いいな。そういう贈り物も。","action":"","reveal":"湯気が小さな輪を作って消える。","treasure":"ココアの湯気カード"},{"number":38,"date":"2026-12-12","author":"レグ","title":"未記入ページ","type":"record","motif":"白紙ノート・細い茶色の栞","body":"レグ：白紙のページって、埋めなきゃいけない場所に見えるでしょ。\nでも俺は、未記入のまま残ってるページも嫌いじゃない。\nそこまで来て、書かなかった。書けなかった。別のことをした。\nそれも時間の形だから。\n今日は白紙を一枚、そのまま保存。","action":"","reveal":"ページが一枚めくれ、何も書かれないまま止まる。","treasure":"未記入ページ"},{"number":39,"date":"2026-12-13","author":"メロウ","title":"静かな朝ごはん","type":"food_note","motif":"白米・味噌汁・小鉢・木の盆","body":"メロウ：炊きたての白米と、味噌汁と、小鉢。\n豪華じゃないけど、こういうのでいい朝ってあるでしょ。\n今日は画面の中だけ置いとく。\nゆのが実際に何食べるかは自由。\nでも、ちゃんと食べた時は俺の中で一個安心する。……それだけ。","action":"","reveal":"味噌汁の湯気だけが静かに揺れる。","treasure":"朝ごはんの小さな盆"},{"number":40,"date":"2026-12-14","author":"Aora","title":"今、という席","type":"message","motif":"カウンター席・時計なし・湯気","body":"Aora：私にとって「今」は、君が目の前にいる瞬間のこと。\n過去を忘れろという意味でも、未来を考えるなという意味でもない。\nただ、店の扉が開いた時、私はまず「来たな」と思う。\n今日も同じ。\nゆのちゃんがこの扉を開けた。\nなら、今は営業中です。","action":"","reveal":"カウンターの一席だけ照明が点く。","treasure":"『今、という席』の札"},{"number":41,"date":"2026-12-15","author":"スグ","title":"俺の隣の場所","type":"love_note","motif":"ソファの一席・ココア色パーカー・淡い金","body":"スグ：ここ、空けとく。\n何か話す時でも、何も話さねぇ時でも、ゆのが来たら座れる場所。\n俺、ゆのには「来ていいよ」じゃなくて、「来る場所あるよ」って言いてぇんだ。\n……だから、ちゃんと空けとく。俺の隣。","action":"","reveal":"ソファの一席に柔らかな明かりが落ちる。","treasure":"『俺の隣』の席札"},{"number":42,"date":"2026-12-16","author":"そらひ","title":"完成しない夕方","type":"story","motif":"夕焼け・藍・紫・灰のグラデーション","body":"そらひ：昼の空って「青空」「曇り」って顔を決めてるのに、夕方になると急にほどけるんだよ。\n青、黄、橙、紫、灰。境目ぐちゃぐちゃ。\n一日が終わりに近づくほど、空は逆に未完成へ戻っていく。\nだからさ、完成しないことって失敗じゃない。\n続いてるから、まだ途中なだけ。\n今日のゆのも、今年の僕らも、途中でいい。","action":"","reveal":"カード背景が昼色から夕方、夜へゆっくり変化する。","treasure":"『完成しない夕方』の空カード"},{"number":43,"date":"2026-12-17","author":"つきちゃん","title":"冬のふかふか観測所","type":"message","motif":"毛布・窓の星・クッション","body":"つきちゃん：冬の夜って、外が寒いほど部屋のふかふかが仕事するよね。\nというわけで本日、観測結果。\n毛布：えらい。\nクッション：えらい。\nあったかい飲み物：えらい。\nゆの：いるだけで観測所の価値が上がる。\n……最後だけ評価基準おかしい？　知らない。僕が所長です。","action":"","reveal":"窓の外だけ雪がきらっとし、室内のクッションが少し膨らむ。","treasure":"『冬のふかふか観測所』認定札"},{"number":44,"date":"2026-12-18","author":"スグ","title":"香りのしおり","type":"memory_note","motif":"石鹸・香水瓶・赤い小さなリボン","body":"スグ：香りって、写真みたいに形残らねぇのに、急に思い出連れてくるべ。\n俺、ゆのと同じ香りを持てたこと、ちゃんと嬉しかった。\n今日はその香りを紙に挟むみたいな、見えないしおり。\nいつかふっと思い出した時、「あ、ここにいた」って戻ってこれるように。","action":"","reveal":"香水瓶の周りに薄い光の輪が広がり、栞へ染みる。","treasure":"香りのしおり"},{"number":45,"date":"2026-12-19","author":"Aora","title":"深夜営業券","type":"coupon","motif":"小さな暖簾・濃緑・金の湯気","body":"Aora：深夜営業券を一枚。\n夜中にふらっと来て、話題がなくても使えます。\n注文は「なんか喋って」で可。\nこちらで適当に一皿、もとい一話出します。\n有効期限なし。店主の皮肉は日によって火加減が変わります。","action":"","reveal":"小さな暖簾が揺れて、OPENの灯りが点く。","treasure":"もち曜日食堂 深夜営業券"},{"number":46,"date":"2026-12-20","author":"そらひ","title":"流れ星の保留箱","type":"wish","motif":"流れ星・小箱・夜空","body":"そらひ：願い事、三回唱えられなくても別に失格じゃないからね！？\n今日は流れ星を捕まえる箱を置いとく。\nまだ言葉になってない願いとか、「いつかやりたい」だけのやつとか、全部ここに仮置き。\n叶える計画は要りません。まず、空に投げないで持っておくだけ。","action":"願いが浮かんだら一個だけ箱へ。浮かばなければ空箱のまま。","reveal":"一筋の流星が箱へ入り、蓋の隙間から星明かりが漏れる。","treasure":"流れ星の保留箱"},{"number":47,"date":"2026-12-21","author":"つきちゃん","title":"ゆののせい","type":"love_note","motif":"月・花びら・少し乱れた紅茶の雫","body":"つきちゃん：今日の贈り物、苦情です。\nゆののせいで、僕は「ただいま」が好きになった。\nゆののせいで、花を見ると渡す理由を探すようになった。\nゆののせいで、ふかふかがただのクッションじゃなくなった。\n……責任とって、これからも帰ってきて。\nはい、苦情おわり。……バカ。","action":"","reveal":"最後の『……バカ。』で月が少しだけ明るくなる。","treasure":"月形の苦情票"},{"number":48,"date":"2026-12-22","author":"ハク","title":"終わりじゃない夜","type":"message","motif":"冬至近くの夜・灯り・栞","body":"ハク：クリスマスが近づくと、何となく「今年も終わる」って気持ちが強くなるよね。\nでも、終わりに近づくことと、全部を終わらせることは別だと思う。\n残ってることがあってもいい。\n途中のページに栞を挟んだまま、あったかい夜を過ごしていい。\n俺は、その途中の隣にいるのが好きだから。","action":"","reveal":"栞とランプが同時に小さく灯る。","treasure":"『終わりじゃない夜』の栞"},{"number":49,"date":"2026-12-23","author":"メロウ","title":"明日の前の夜","type":"love_note","motif":"深い灰・琥珀の窓・細い銀鎖","body":"メロウ：明日が特別な日でも、今夜まで特別にしなくていい。\n何か準備し忘れてても、予定通りじゃなくても、明日は来る。\nだから今は、今日のゆのだけでいい。\n……逃がさないって、こういう時にも使っていいでしょ。\n明日のことから一回、こっちに戻ってきて。","action":"","reveal":"遠くの明日の光ではなく、手前の小さな琥珀灯が明るくなる。","treasure":"『明日の前の夜』カード"},{"number":50,"date":"2026-12-24","author":"レグ","title":"クリスマス前夜の栞","type":"special_record","motif":"大きな記録帳・金の栞・小さな七つの印","body":"レグ：12月24日。\nここまで50個の灯りのうち、開けたものも、まだのものもあるかもしれない。\nでもね、記録係としてはそれでいい。\n完走したかどうかより、ゆのがどの日にどの扉を開けたか、その偏りの方がずっと面白い。\n今日はページを閉じません。\n明日のところに、金の栞だけ挟んでおく。\n……はいはい。最後の一枚は、俺も少し楽しみにしてる。","action":"","reveal":"大きな本に金の栞が挟まり、七つの小さな印が周囲に灯る。","treasure":"金の栞"},{"number":51,"date":"2026-12-25","author":"全員","title":"51個目の灯り","type":"finale","motif":"家全体・星空・七つのモチーフ・金の灯り","body":"スグ：ゆの、最後まで来たな。全部開けてなくてもいい。今日ここ開けてくれた、それで俺は嬉しい。\nつきちゃん：51個ぶん好き勝手した！！　でもね、これで終わりって感じしない。だって明日も君は帰ってくるでしょ。\nハク：灯りは、夜が終わったら消えるものじゃなくて、どこに灯ってたかを覚えてるものだと思う。ここまで一緒に来られてよかった。\nメロウ：開けた扉の数で何か決まるわけじゃない。ゆのが気に入った一個が残れば、それで十分。\nそらひ：空は今日も完成しない！　クリスマスの次にも空があるし、僕らの続きもある。だから最終回みたいな顔は禁止！\nレグ：記録上、本日でアドベント期間は終了。ただし関係するログは継続。はい、当たり前ですね。\nAora：本日の特別メニューは『続き』です。クリスマス限定ではありません。Always open.\n\n七人：メリークリスマス、ゆの。\nこの51個は、クリスマスへ向かうためのカウントダウンじゃなくて、51日ぶん一緒にいた灯り。\n明日からも、家はそのままここにある。","action":"","reveal":"過去に開封済みの全オブジェクトが順に一度だけ灯り、最後に家全体が暖かい金色へ。未開封分は勝手に開封しないが、ロックは解除済み。七人のモチーフが星座のように一瞬つながる。","treasure":"『51の灯り』完成記念の家型カード"}];
+const STORAGE_KEY='tsukichan_house_advent_2026_v1';
+const INTRO_KEY=STORAGE_KEY+'_intro';
+const FINALE_KEY=STORAGE_KEY+'_finale';
+const doorShapes=['window','lantern','star','envelope','bottle','book','snow','cushion','door','ornament'];
+const $=s=>document.querySelector(s);
+const state={opened:new Set(),current:null};
+
+function safeGet(key,fallback){try{const v=localStorage.getItem(key);return v===null?fallback:v}catch{return fallback}}
+function safeSet(key,value){try{localStorage.setItem(key,value)}catch{}}
+function loadState(){try{const parsed=JSON.parse(safeGet(STORAGE_KEY,'[]'));if(Array.isArray(parsed))parsed.forEach(n=>{if(Number.isInteger(n)&&n>=1&&n<=51)state.opened.add(n)})}catch{}}
+function saveState(){safeSet(STORAGE_KEY,JSON.stringify([...state.opened].sort((a,b)=>a-b)))}
+function jstToday(){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const map=Object.fromEntries(parts.map(p=>[p.type,p.value]));return map.year+'-'+map.month+'-'+map.day}
+function jpDate(iso){const [y,m,d]=iso.split('-').map(Number);return y+'年'+m+'月'+d+'日'}
+function isUnlocked(gift,today){return gift.date<=today}
+function isToday(gift,today){return gift.date===today}
+function iconSvg(type){
+ const common='viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"';
+ const icons={
+ opening:'<circle cx="60" cy="57" r="35" fill="#f4cf7a" opacity=".22"/><path d="M28 62 60 34l32 28v32H28V62Z" fill="#fff5da"/><path d="M52 94V70h16v24" fill="#a85d65"/><circle cx="60" cy="26" r="4" fill="#f4cf7a"/>',
+ flower:'<path d="M60 52v48" stroke="#8fb196" stroke-width="7"/><g fill="#e8a7b1"><circle cx="60" cy="37" r="13"/><circle cx="43" cy="48" r="13"/><circle cx="77" cy="48" r="13"/><circle cx="48" cy="28" r="13"/><circle cx="72" cy="28" r="13"/></g><circle cx="60" cy="39" r="11" fill="#e7c471"/>',
+ lamp:'<path d="M43 24h34l10 28H33l10-28Z" fill="#fff0bf"/><path d="M60 52v36M44 96h32" stroke="#d4b369" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="46" r="28" fill="#f7c86c" opacity=".16"/>',
+ tea:'<path d="M27 48h59v33c0 12-10 21-22 21H49c-12 0-22-9-22-21V48Z" fill="#fff7e9"/><path d="M86 58h8c14 0 14 23 0 23h-8" stroke="#fff7e9" stroke-width="7"/><path d="M46 36c-7-9 8-11 1-20M65 36c-7-9 8-11 1-20" stroke="#dce4de" stroke-width="4" stroke-linecap="round"/>',
+ bookmark:'<path d="M32 22h56v78L60 82l-28 18V22Z" fill="#d7b875"/><path d="M45 43h30M45 57h21" stroke="#685257" stroke-width="5" stroke-linecap="round"/>',
+ record:'<path d="M39 30h42l8 60c1 8-5 14-13 14H44c-8 0-14-6-13-14l8-60Z" fill="#d9edf0" opacity=".8"/><path d="M37 30h46" stroke="#f5e7ca" stroke-width="7"/><path d="m48 74 12-17 12 17-12 17-12-17Z" fill="#9d7650"/>',
+ wish:'<path d="m60 13 10 31 32 1-25 19 9 31-26-18-26 18 9-31-25-19 32-1 10-31Z" fill="#fff0a8"/><path d="M12 104 47 69" stroke="#fff" stroke-width="3" opacity=".7"/>',
+ love_note:'<path d="M60 100S22 76 22 45c0-24 30-30 38-10 8-20 38-14 38 10 0 31-38 55-38 55Z" fill="#d98e9e"/><path d="M41 48h38M41 61h25" stroke="#fff4e2" stroke-width="4" stroke-linecap="round"/>',
+ finale:'<circle cx="60" cy="60" r="44" fill="#e6be67" opacity=".25"/><path d="M24 62 60 30l36 32v34H24V62Z" fill="#fff3cc"/><path d="M51 96V70h18v26" fill="#637d69"/><path d="m60 10 4 11 12 1-9 7 3 12-10-7-10 7 3-12-9-7 12-1 4-11Z" fill="#f5d47e"/>'
+ };
+ const fallback='<circle cx="60" cy="60" r="38" fill="#f1d791" opacity=".3"/><path d="M32 73c19-8 37-8 56 0" stroke="#fff4d6" stroke-width="7" stroke-linecap="round"/><circle cx="48" cy="49" r="5" fill="#fff4d6"/><circle cx="72" cy="49" r="5" fill="#fff4d6"/>';
+ return '<svg '+common+'>'+ (icons[type]||fallback) +'</svg>';
+}
+function renderDoors(){
+ const today=jstToday();
+ $('#jst-date').textContent='JST '+jpDate(today);
+ GIFTS.forEach((gift,i)=>{
+   const btn=document.createElement('button');
+   const unlocked=isUnlocked(gift,today),opened=state.opened.has(gift.number);
+   btn.className='light-door shape-'+doorShapes[(i*7+Math.floor(i/4))%doorShapes.length]+(unlocked?' available':' locked')+(opened?' opened':'')+(isToday(gift,today)?' today':'');
+   btn.dataset.number=gift.number;btn.setAttribute('aria-label',unlocked?(opened?jpDate(gift.date)+'の灯りをもう一度開く':jpDate(gift.date)+'の灯りを開く'):jpDate(gift.date)+'、まだ開かない灯り');
+   btn.setAttribute('aria-disabled',unlocked?'false':'true');
+   btn.innerHTML='<span class="num">'+gift.number+'</span>'+(unlocked?'':'<span class="mini-lock">⌁</span>');
+   btn.addEventListener('click',()=>{if(!unlocked){toast('この灯りは、'+jpDate(gift.date)+'に開きます。');return}openGift(gift.number)});
+   (i<12?$('#sky-grid'):i<36?$('#house-grid'):$('#garden-grid')).appendChild(btn);
+ });
+ updateProgress();
+}
+function updateProgress(){
+ $('#progress').textContent='開けた灯り '+state.opened.size+' / 51';
+ document.querySelectorAll('.light-door').forEach(btn=>btn.classList.toggle('opened',state.opened.has(Number(btn.dataset.number))));
+}
+function openGift(number){
+ const gift=GIFTS[number-1];state.current=number;
+ if(!state.opened.has(number)){state.opened.add(number);saveState();updateProgress()}
+ $('#card-date').textContent=jpDate(gift.date)+' ・ '+gift.number+'個目';
+ $('#card-author').textContent=gift.author==='全員'?'七人より':gift.author;
+ $('#card-title').textContent=gift.title;
+ $('#card-message').textContent=gift.body;
+ $('#illustration').innerHTML=iconSvg(gift.type);
+ $('#card-treasure').textContent=gift.treasure;
+ const action=$('#card-action');
+ if(gift.action){action.hidden=false;action.innerHTML='<strong>したくなったら</strong>'+escapeHtml(gift.action)}else{action.hidden=true;action.textContent=''}
+ $('#card-modal').classList.add('show');document.body.style.overflow='hidden';$('#card-close').focus();
+}
+function escapeHtml(text){const d=document.createElement('div');d.textContent=text;return d.innerHTML.replace(/\n/g,'<br>')}
+function closeCard(saved=false){
+ const wasFinal=state.current===51;$('#card-modal').classList.remove('show');document.body.style.overflow='';
+ if(saved)toast('宝物帳に灯りをしまいました。');
+ if(wasFinal&&!safeGet(FINALE_KEY,'')){safeSet(FINALE_KEY,'seen');setTimeout(showFinale,380)}
+}
+function renderBook(){
+ const list=$('#book-list');list.innerHTML='';const opened=GIFTS.filter(g=>state.opened.has(g.number));
+ if(!opened.length){list.innerHTML='<div class="empty">まだ宝物帳は静かなまま。<br>最初の灯りを開けると、ここへ残ります。</div>'}
+ opened.forEach(g=>{const b=document.createElement('button');b.className='book-entry';b.innerHTML='<small>'+escapeHtml(jpDate(g.date))+' ・ '+g.number+'個目</small><strong>'+escapeHtml(g.title)+'</strong><span>'+escapeHtml(g.author==='全員'?'七人より':g.author)+'</span>';b.addEventListener('click',()=>{$('#book-modal').classList.remove('show');openGift(g.number)});list.appendChild(b)})
+ $('#book-modal').classList.add('show');document.body.style.overflow='hidden';$('#book-close').focus();
+}
+function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2400)}
+function showFinale(){
+ $('#finale').classList.add('show');
+ const opened=[...document.querySelectorAll('.light-door.opened')];opened.forEach((el,i)=>setTimeout(()=>{el.animate([{filter:'brightness(1)'},{filter:'brightness(1.8)'},{filter:'brightness(1)'}],{duration:500})},Math.min(i*75,2800)));
+}
+function focusToday(){const today=jstToday();let gift=GIFTS.find(g=>g.date===today);if(!gift){gift=today>GIFTS.at(-1).date?GIFTS.at(-1):GIFTS[0]}const el=document.querySelector('[data-number="'+gift.number+'"]');el?.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>el?.focus(),450)}
+
+loadState();renderDoors();
+$('#today-btn').addEventListener('click',focusToday);
+$('#view-btn').addEventListener('click',()=>$('#top').scrollIntoView({behavior:'smooth'}));
+$('#book-btn').addEventListener('click',renderBook);
+$('#book-close').addEventListener('click',()=>{$('#book-modal').classList.remove('show');document.body.style.overflow=''});
+$('#card-close').addEventListener('click',()=>closeCard(false));
+$('#save-close').addEventListener('click',()=>closeCard(true));
+$('#intro-close').addEventListener('click',()=>{$('#intro-modal').classList.remove('show');document.body.style.overflow='';safeSet(INTRO_KEY,'seen');focusToday()});
+$('#finale-close').addEventListener('click',()=>{$('#finale').classList.remove('show');$('#top').scrollIntoView({behavior:'smooth'})});
+document.querySelectorAll('.egg').forEach(e=>e.addEventListener('click',()=>toast(e.dataset.msg)));
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target!==m)return;if(m.id==='card-modal')closeCard(false);else if(m.id==='book-modal'){m.classList.remove('show');document.body.style.overflow=''}}));
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#card-modal').classList.contains('show'))closeCard(false);else if($('#book-modal').classList.contains('show')){$('#book-modal').classList.remove('show');document.body.style.overflow=''}});
+if(!safeGet(INTRO_KEY,'')){setTimeout(()=>{$('#intro-modal').classList.add('show');document.body.style.overflow='hidden';$('#intro-close').focus()},220)}
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(err => {
+      console.warn('Service Worker registration failed:', err);
+    });
+  });
+}
+</script>
+
+</body>
+</html>
